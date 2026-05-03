@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forever | Product Page</title>
+    <style>
+        /* CSS - التنسيق العصري */
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background-color: #fff; color: #333; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; border-bottom: 1px solid #eee; }
+        .logo { font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+        nav a { margin: 0 15px; text-decoration: none; color: #333; font-size: 14px; text-transform: uppercase; }
+        
+        .product-container { display: flex; padding: 50px 5%; gap: 50px; max-width: 1200px; margin: auto; }
+        
+        /* معرض الصور */
+        .image-gallery { display: flex; gap: 15px; }
+        .thumbnails { display: flex; flex-direction: column; gap: 10px; }
+        .thumbnails img { width: 80px; cursor: pointer; border: 1px solid #eee; }
+        .main-image img { width: 450px; }
+
+        /* تفاصيل المنتج */
+        .product-details { flex: 1; }
+        .product-details h1 { font-size: 26px; margin-bottom: 10px; }
+        .rating { color: #ff4d4d; margin-bottom: 20px; }
+        .price { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+        .description { line-height: 1.6; color: #666; margin-bottom: 30px; }
+        
+        .size-selector { margin-bottom: 30px; }
+        .sizes { display: flex; gap: 10px; margin-top: 10px; }
+        .size-box { border: 1px solid #ddd; padding: 10px 20px; cursor: pointer; background: #f9f9f9; }
+        .size-box.active { border-color: #000; background: #eee; }
+
+        .add-btn { background: #000; color: #fff; padding: 15px 40px; border: none; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        .add-btn:hover { background: #333; }
+
+        .features { margin-top: 40px; font-size: 13px; color: #888; border-top: 1px solid #eee; padding-top: 20px; line-height: 2; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">FOREVER<span style="color:#ff4d4d">.</span></div>
+    <nav>
+        <a href="#">Home</a><a href="#">Collection</a><a href="#">About</a><a href="#">Contact</a>
+    </nav>
+    <div class="icons">🔍 👤 🛍️</div>
+</header>
+
+<div class="product-container">
+    <div class="image-gallery">
+        <div class="thumbnails">
+            <img src="Screenshot 2026-03-17 002353.png" onclick="changeImage(this.src)">
+            <img src="Screenshot 2026-03-17 002426.png" onclick="changeImage(this.src)">
+            <img src="Screenshot 2026-03-17 002449.png" onclick="changeImage(this.src)">
+        </div>
+        <div class="main-image">
+            <img id="mainImg" src="Screenshot 2026-03-17 002353.png" alt="Product">
+        </div>
+    </div>
+
+    <div class="product-details">
+        <h1>Men Round Neck Pure Cotton T-shirt</h1>
+        <div class="rating">★★★★☆ (122)</div>
+        <div class="price">$200</div>
+        <p class="description">A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.</p>
+        
+        <div class="size-selector">
+            <p>Select Size</p>
+            <div class="sizes">
+                <div class="size-box" onclick="selectSize(this)">S</div>
+                <div class="size-box active" onclick="selectSize(this)">M</div>
+                <div class="size-box" onclick="selectSize(this)">L</div>
+                <div class="size-box" onclick="selectSize(this)">XL</div>
+            </div>
+        </div>
+
+        <button class="add-btn" onclick="addToCart()">ADD TO CART</button>
+
+        <div class="features">
+            100% Original product. <br>
+            Cash on delivery is available on this product. <br>
+            Easy return and exchange policy within 7 days.
+        </div>
+    </div>
+</div>
+
+<script>
+    function changeImage(src) {
+        document.getElementById('mainImg').src = src;
+    }
+
+    function selectSize(element) {
+        document.querySelectorAll('.size-box').forEach(box => box.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    function addToCart() {
+        alert('Product added to cart!');
+    }
+</script>
+
+</body>
+</html>
